@@ -58,4 +58,4 @@ scan: IF _ GOTO append
 RIGHT
 GOTO scan
 append: WRITE 1
-HAL
+HALT
