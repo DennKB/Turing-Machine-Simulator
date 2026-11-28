@@ -2,9 +2,10 @@ import java.util.Scanner;
 
 public class Main {
 	public static void main (String[] args) {
-		// important oject initializations
+		// important object initializations
 		Tape tape = new Tape();
-		readFileAndParse parser = new readFileAndParse(tape);
+		Reader reader = new Reader("testTuring.txt");
+		Parser parser = new Parser(reader, tape);
 		runMethod runner = new runMethod(tape, parser);
 
 		Scanner input = new Scanner(System.in);
@@ -13,6 +14,7 @@ public class Main {
 		// initializes how the tape should be before the turing machine code is ran
 		System.out.println("\nStarting Tape Orientation: (Space to Separate Entries, Enter to Finalize Input)");
 			String startingTape = input.nextLine();
+
 		tape.initializeTape(startingTape);
 		//System.out.println(tape.getTape()); //Debugging Purposes
 
@@ -21,11 +23,12 @@ public class Main {
 		System.out.println("Choose Running Method\n[1] Sequential\n[2] Skip to Results");
 		System.out.print("Choice: ");
 			int runMethod = input.nextInt();
+			input.nextLine();
 		
 		do {
 			switch (runMethod) {
-				case 1: // line by line execution
-					runner.sequential();
+				case 1: // line by line execution 	
+					runner.sequential(input);
 					running = false;
 					break;
 				case 2: // direct output of final tape state
@@ -49,7 +52,6 @@ public class Main {
 		} else throw new IllegalStateException("Simulation Timed Out");
 	}
 
-	// TODO (maybe): move this to tape.java
 	public static void print(char[] tape) {
 		System.out.println("\nFinal Tape Status: ");
 		for (int x = 0 ; x < tape.length ; x++) {
