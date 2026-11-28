@@ -60,7 +60,7 @@ public class Tape {
 	}
 
 	// prints the final tape state, pointer position and amount of commands executed
-	public void printEndState(char[] tape, int pointerValue, int executionsCounter) {
+	public void printEndState(char[] tape, int pointerValue, int executionCounter) {
 		System.out.println("\nFinal Tape Status: ");
 		for (int x = 0 ; x < tape.length ; x++) {
 			System.out.print(tape[x] + " | ");
@@ -68,7 +68,7 @@ public class Tape {
 
 		System.out.println("\n\n=== Simulated Turing System Has Finished Execution ===\n");
 		System.out.println("Final Tape Head Position: Node " + (pointerValue + 1));
-		System.out.println("Operations Done: " + executionsCounter + " Commands Executed");
+		System.out.println("Operations Done: " + executionCounter + " Commands Executed");
 	}
 
 	public void moveRight() { //RIGHT
