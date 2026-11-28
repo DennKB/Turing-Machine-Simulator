@@ -39,6 +39,11 @@ public class Tape {
 			infTape[x] = '_';
 		}
 	}
+	// reset the state of the tape to when it was initialized
+	public void resetTape() {
+		infTape = new char[200];
+		tapeHead = 0;
+	}
 
 	// prints every value of the tape until the true end (what follows are all blanks ('_'))
 	public void printCurrentState(String nextCommand) {
@@ -52,6 +57,18 @@ public class Tape {
 			}
 		}
 		System.out.println("Tape Head is at Node #" + (tapeHead + 1) + "\nNext Command: " + nextCommand);
+	}
+
+	// prints the final tape state, pointer position and amount of commands executed
+	public void printEndState(char[] tape, int pointerValue, int executionsCounter) {
+		System.out.println("\nFinal Tape Status: ");
+		for (int x = 0 ; x < tape.length ; x++) {
+			System.out.print(tape[x] + " | ");
+		}
+
+		System.out.println("\n\n=== Simulated Turing System Has Finished Execution ===\n");
+		System.out.println("Final Tape Head Position: Node " + (pointerValue + 1));
+		System.out.println("Operations Done: " + executionsCounter + " Commands Executed");
 	}
 
 	public void moveRight() { //RIGHT
