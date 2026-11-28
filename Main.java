@@ -5,7 +5,7 @@ public class Main {
 		// important object initializations
 
 		Tape tape = new Tape();
-		Reader reader = new Reader("testTuring.txt");
+		Reader reader = new Reader("TuringMachine.txt");
 		Parser parser = new Parser(reader, tape);
 
 		Scanner input = new Scanner(System.in);
