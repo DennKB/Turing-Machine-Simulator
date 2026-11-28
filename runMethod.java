@@ -35,20 +35,29 @@ public class runMethod {
 			do {
 				String choice = input.nextLine();
 				if (choice.equalsIgnoreCase("r")) { // reset execution counts
+
 					executionCounter = -1; // -1 so that once loop ends, executionCounter will be 0
 					instructionCounter = 0;
 					tape.resetTape();
 					tape.initializeTape(startingTape);
+					System.out.println("\n=== TAPE RESET ===\n");
 					break;
+
 				} else if (choice.equalsIgnoreCase("s")) { // stop command executions
-					tape.stop();
-					break;
+
+					tape.printEndState(Tape.getTape(), getPointerValue(), executionCounter);
+					System.exit(0);
+
 				} else if (choice != null && !choice.isEmpty()) { // invalid choice
+
 					System.out.print("Invalid Choice");
+
 				} else { // empty choice (proceed)
+
 					// executes the next command if user proceeds
 					instructionCounter = currentCommand.execute(instructionCounter);
 					break;
+
 				}
 			} while (true);
 		}
