@@ -3,44 +3,48 @@ import java.util.Scanner;
 public class runMethod {
 
 	Tape tape;
-	readFileAndParse parser;
+	Parser parser;
 
-	runMethod(Tape tape, readFileAndParse parser) {
+	runMethod(Tape tape, Parser parser) {
 		this.tape = tape;
 		this.parser = parser;
 	}
 
 	// count for how many commands have been executed
 	int executionCounter = 0;
-	
-	// line by line execution
-	public void sequential() {
-		Scanner input = new Scanner(System.in); // continuously used to receive inputs whether to proceed or stop
+
+	public void sequential(Scanner input) {
 		int instructionCounter = 0;
-		System.out.print("\nPress Enter to Proceed, Input Anything Else then Enter to Stop\n");
+		System.out.print("\nEnter to Proceed | R to Reset | S to Stop\n");
 
-		// stops when either too many commands are executed (time out) or when the turing machine has executed HALT
 		for (executionCounter = 0 ; executionCounter < 10000 && tape.getStatus() ; executionCounter++) {
-			try {
-				// gets the next command to be executed
-				StmtNode currentCommand = parser.getCommand(instructionCounter);
-				// returns the value of the next command for the next iteration
-				instructionCounter = currentCommand.execute(instructionCounter);
-
-				// prints the current state of the tape (utilizes a temp variable in case of value change)
-				int temp = instructionCounter;
-				tape.printCurrentState(parser.getNextCommand(temp));
-
-				// gets the input from the user whether to continue or not, continues only if the user does not input anything
-				String choice = input.nextLine();
-				if (choice != null && !choice.isEmpty()) {
-					tape.stop();
-				}
-			} catch (IndexOutOfBoundsException e) {
-				tape.stop();
+			if (!parser.hasCommand(instructionCounter)) { //checks if there are commands at the current address (not yet end of tape)
+				throw new RuntimeException("Reached End of Commands without HALT");
 			}
+
+			// gets the current command to be executed
+			Node currentCommand = parser.getCommand(instructionCounter);
+			// prints the current status
+			tape.printCurrentState(currentCommand.getName());
+
+			do {
+				String choice = input.nextLine();
+				if (choice.equalsIgnoreCase("r")) { // reset execution counts
+					executionCounter = 0;
+					instructionCounter = 0;
+					break;
+				} else if (choice.equalsIgnoreCase("s")) { // stop command executions
+					tape.stop();
+					break;
+				} else if (choice != null && !choice.isEmpty()) { // invalid choice
+					System.out.print("Invalid Choice");
+				} else { // empty choice (proceed)
+					// executes the next command if user proceeds
+					instructionCounter = currentCommand.execute(instructionCounter);
+					break;
+				}
+			} while (true);
 		}
-		input.close();
 	}
 
 	// directly prints final tape state
@@ -48,7 +52,7 @@ public class runMethod {
 		int instructionCounter = 0;
 		// stops when either too many commands are executed (time out) or when the turing machine has executed HALT
 		for (executionCounter = 0 ; executionCounter < 10000 && tape.getStatus() ; executionCounter++) {
-			StmtNode currentCommand = parser.getCommand(instructionCounter);
+			Node currentCommand = parser.getCommand(instructionCounter);
 			instructionCounter = currentCommand.execute(instructionCounter);
 		}
 	}
